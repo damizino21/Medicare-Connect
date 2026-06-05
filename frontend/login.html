@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare Connect — Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0d1b3e;
+      --navy-mid:   #132248;
+      --navy-light: #1a2e5e;
+      --accent:     #c0392b;
+      --accent-2:   #e74c3c;
+      --blue-btn:   #1a3a6e;
+      --blue-btn-h: #1f4a8a;
+      --text:       #e8edf8;
+      --muted:      #8fa0c0;
+      --card-bg:    rgba(255,255,255,0.97);
+      --card-text:  #1a1a2e;
+      --input-bg:   #f4f7ff;
+      --input-border: #d0d9f0;
+      --error:      #e74c3c;
+      --success:    #27ae60;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- NAVBAR ---- */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      background: var(--navy-mid);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--text);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .logo span { color: var(--accent-2); }
+    .nav-links { display: flex; gap: 1.8rem; }
+    .nav-links a {
+      color: var(--muted); font-size: 0.9rem;
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ---- HERO STRIP ---- */
+    .hero-strip {
+      background: linear-gradient(135deg, var(--navy-light) 0%, var(--navy) 100%);
+      padding: 3rem 2rem 2rem;
+      text-align: center;
+    }
+    .hero-strip h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; color: var(--text);
+    }
+    .hero-strip p { color: var(--muted); margin-top: 0.4rem; font-size: 0.95rem; }
+
+    /* ---- CARD ---- */
+    .card-wrap {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .auth-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.45);
+      overflow: hidden;
+    }
+
+    /* ---- TABS ---- */
+    .tabs {
+      display: flex;
+      border-bottom: 2px solid #e8edf8;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 1rem;
+      border: none;
+      background: transparent;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #8fa0c0;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .tab-btn.active {
+      color: var(--navy);
+    }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    /* ---- FORM PANELS ---- */
+    .panel { display: none; padding: 2rem; }
+    .panel.active { display: block; }
+
+    .panel h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--card-text);
+      margin-bottom: 0.25rem;
+    }
+    .panel .subtitle { color: #6b7280; font-size: 0.88rem; margin-bottom: 1.5rem; }
+
+    .field { margin-bottom: 1rem; }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .field input {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 1.5px solid var(--input-border);
+      border-radius: 8px;
+      background: var(--input-bg);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      color: var(--card-text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field input:focus {
+      border-color: var(--blue-btn);
+      box-shadow: 0 0 0 3px rgba(26,58,110,0.12);
+    }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+    /* ---- SUBMIT BUTTON ---- */
+    .btn-submit {
+      width: 100%;
+      padding: 0.85rem;
+      margin-top: 0.5rem;
+      background: var(--blue-btn);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-submit:hover { background: var(--blue-btn-h); }
+    .btn-submit:active { transform: scale(0.98); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* ---- ALERT ---- */
+    .alert {
+      display: none;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .alert.error { display: block; background: #fef2f2; color: var(--error); border: 1px solid #fecaca; }
+    .alert.success { display: block; background: #f0fdf4; color: var(--success); border: 1px solid #bbf7d0; }
+
+    /* ---- SWITCH LINK ---- */
+    .switch-link {
+      text-align: center;
+      margin-top: 1.2rem;
+      font-size: 0.88rem;
+      color: #6b7280;
+    }
+    .switch-link button {
+      background: none; border: none;
+      color: var(--accent); font-weight: 600;
+      cursor: pointer; font-size: 0.88rem;
+      text-decoration: underline;
+    }
+
+    /* ---- DIVIDER ---- */
+    .divider {
+      text-align: center;
+      position: relative;
+      margin: 1rem 0;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      position: absolute;
+      top: 50%; width: 42%;
+      height: 1px;
+      background: #e5e7eb;
+    }
+    .divider::before { left: 0; }
+    .divider::after { right: 0; }
+
+    /* ---- PASSWORD STRENGTH ---- */
+    .strength-bar {
+      height: 4px;
+      border-radius: 2px;
+      margin-top: 0.4rem;
+      background: #e5e7eb;
+      overflow: hidden;
+    }
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 2px;
+      transition: width 0.3s, background 0.3s;
+    }
+    .strength-label {
+      font-size: 0.75rem;
+      margin-top: 0.2rem;
+      color: #6b7280;
+    }
+
+    /* ---- FOOTER ---- */
+    .card-footer {
+      background: #f8faff;
+      border-top: 1px solid #e8edf8;
+      padding: 0.9rem 2rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+    .card-footer a { color: var(--blue-btn); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">
+    <span style="background:#c0392b;color:#fff;padding:4px 8px;border-radius:6px;font-size:1rem;">M</span>
+    Medi<span>Care</span> Connect
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#departments">Departments</a>
+    <a href="index.html#doctors">Doctors</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-strip">
+  <h1>Your Health, Your Account</h1>
+  <p>Sign in to book appointments and manage your medical care</p>
+</div>
+
+<!-- CARD -->
+<div class="card-wrap">
+  <div class="auth-card">
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+      <button class="tab-btn" onclick="switchTab('signup')">Create Account</button>
+    </div>
+
+    <!-- LOGIN PANEL -->
+    <div class="panel active" id="panel-login">
+      <h2>Welcome back</h2>
+      <p class="subtitle">Login to access your appointments and records</p>
+
+      <div class="alert" id="login-alert"></div>
+
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" id="login-email" placeholder="you@email.com" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="Enter your password" />
+      </div>
+
+      <button class="btn-submit" id="btn-login" onclick="handleLogin()">Login to My Account</button>
+
+      <div class="switch-link">
+        Don't have an account?
+        <button onclick="switchTab('signup')">Create one free</button>
+      </div>
+    </div>
+
+    <!-- SIGNUP PANEL -->
+    <div class="panel" id="panel-signup">
+      <h2>Create Account</h2>
+      <p class="subtitle">Join MediCare Connect to book specialists easily</p>
+
+      <div class="alert" id="signup-alert"></div>
+
+      <div class="field">
+        <label>Full Name</label>
+        <input type="text" id="signup-name" placeholder="e.g. Adaeze Okonkwo" />
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" id="signup-email" placeholder="you@email.com" />
+        </div>
+        <div class="field">
+          <label>Phone Number</label>
+          <input type="tel" id="signup-phone" placeholder="+234 800 000 0000" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="signup-password" placeholder="Min. 6 characters"
+               oninput="checkStrength(this.value)" />
+        <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+        <div class="strength-label" id="strength-label"></div>
+      </div>
+      <div class="field">
+        <label>Confirm Password</label>
+        <input type="password" id="signup-confirm" placeholder="Re-enter password" />
+      </div>
+
+      <button class="btn-submit" id="btn-signup" onclick="handleSignup()">Create My Account</button>
+
+      <div class="switch-link">
+        Already have an account?
+        <button onclick="switchTab('login')">Login here</button>
+      </div>
+    </div>
+
+    <div class="card-footer">
+      By continuing, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+      &nbsp;|&nbsp; <a href="index.html">← Back to Home</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- LOAD AUTH HELPERS -->
+<script src="auth.js"></script>
+<script>
+  // Redirect if already logged in
+  if (getCurrentUser()) {
+    window.location.href = "index.html";
+  }
+
+  // ---- Tab switching ----
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => {
+      b.classList.toggle('active', (i === 0 && tab === 'login') || (i === 1 && tab === 'signup'));
+    });
+    document.getElementById('panel-login').classList.toggle('active', tab === 'login');
+    document.getElementById('panel-signup').classList.toggle('active', tab === 'signup');
+    clearAlerts();
+  }
+
+  function clearAlerts() {
+    ['login-alert','signup-alert'].forEach(id => {
+      const el = document.getElementById(id);
+      el.className = 'alert';
+      el.textContent = '';
+    });
+  }
+
+  function showAlert(id, message, type) {
+    const el = document.getElementById(id);
+    el.textContent = message;
+    el.className = 'alert ' + type;
+  }
+
+  // ---- Login ----
+  function handleLogin() {
+    const email    = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+    const btn      = document.getElementById('btn-login');
+
+    if (!email || !password) {
+      showAlert('login-alert', 'Please fill in all fields.', 'error');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Logging in…';
+
+    setTimeout(() => {
+      const result = login({ email, password });
+      if (result.success) {
+        showAlert('login-alert', '✓ ' + result.message + ' Redirecting…', 'success');
+        setTimeout(() => window.location.href = 'index.html', 1200);
+      } else {
+        showAlert('login-alert', result.message, 'error');
+        btn.disabled = false;
+        btn.textContent = 'Login to My Account';
+      }
+    }, 600);
+  }
+
+  // ---- Sign Up ----
+  function handleSignup() {
+    const fullName  = document.getElementById('signup-name').value.trim();
+    const email     = document.getElementById('signup-email').value.trim();
+    const phone     = document.getElementById('signup-phone').value.trim();
+    const password  = document.getElementById('signup-password').value;
+    const confirm   = document.getElementById('signup-confirm').value;
+    const btn       = document.getElementById('btn-signup');
+
+    if (!fullName || !email || !phone || !password || !confirm) {
+      showAlert('signup-alert', 'Please fill in all fields.', 'error');
+      return;
+    }
+    if (password !== confirm) {
+      showAlert('signup-alert', 'Passwords do not match.', 'error');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Creating account…';
+
+    setTimeout(() => {
+      const result = signUp({ fullName, email, phone, password });
+      if (result.success) {
+        showAlert('signup-alert', '✓ ' + result.message + ' Redirecting…', 'success');
+        setTimeout(() => window.location.href = 'index.html', 1200);
+      } else {
+        showAlert('signup-alert', result.message, 'error');
+        btn.disabled = false;
+        btn.textContent = 'Create My Account';
+      }
+    }, 600);
+  }
+
+  // ---- Password strength ----
+  function checkStrength(val) {
+    const fill  = document.getElementById('strength-fill');
+    const label = document.getElementById('strength-label');
+    let score = 0;
+    if (val.length >= 6)  score++;
+    if (val.length >= 10) score++;
+    if (/[A-Z]/.test(val)) score++;
+    if (/[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val)) score++;
+
+    const levels = [
+      { pct: '20%', color: '#ef4444', text: 'Very Weak' },
+      { pct: '40%', color: '#f97316', text: 'Weak' },
+      { pct: '60%', color: '#eab308', text: 'Fair' },
+      { pct: '80%', color: '#22c55e', text: 'Strong' },
+      { pct: '100%', color: '#15803d', text: 'Very Strong' },
+    ];
+    const lv = levels[Math.max(0, score - 1)] || levels[0];
+    fill.style.width = val.length ? lv.pct : '0%';
+    fill.style.background = lv.color;
+    label.textContent = val.length ? lv.text : '';
+    label.style.color = lv.color;
+  }
+
+  // Allow Enter key to submit
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      const loginActive = document.getElementById('panel-login').classList.contains('active');
+      loginActive ? handleLogin() : handleSignup();
+    }
+  });
+</script>
+</body>
+</html>

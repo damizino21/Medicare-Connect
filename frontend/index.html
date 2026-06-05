@@ -232,6 +232,60 @@ footer strong{color:var(--accent-light)}
   .doctor-grid{grid-template-columns:1fr}
   .form-row{grid-template-columns:1fr}
 }
+.nav-user{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.nav-avatar{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:#E8A055;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  font-size:16px;
+}
+
+.nav-username{
+  color:white;
+  font-size:15px;
+  font-weight:700;
+}
+
+.btn-logout{
+  background:#E8A055;
+  color:white;
+  border:none;
+  padding:8px 14px;
+  border-radius:8px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.btn-logout:hover{
+  background:#d98a35
+  
+}
+
+.btn-login{
+  background:#E8A055;
+  color:white;
+  padding:10px 18px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:700;
+  font-size:14px;
+  display:inline-block;
+}
+
+.btn-login:hover{
+  background:#d88f3d;
+}
 </style>
 </head>
 <body>
@@ -249,7 +303,7 @@ footer strong{color:var(--accent-light)}
       <div class="nav-link" onclick="showPage('doctors');setActive(this)">Doctors</div>
       <div class="nav-link" onclick="showPage('lookup');setActive(this)">My Appointments</div>
     </div>
-    <button class="nav-cta" onclick="showPage('doctors')">Book Now</button>
+    <div id="nav-auth"></div>
   </div>
 </nav>
 
@@ -1047,10 +1101,15 @@ function showToast(msg, type = '') {
   toastTimer = setTimeout(() => t.className = '', 3500);
 }
 
+
 // ════════════════════════════════════════════════════════════════════════════
 // START
 // ════════════════════════════════════════════════════════════════════════════
 init();
+</script>
+<script src="auth.js"></script>
+<script>
+  updateNavAuth();
 </script>
 </body>
 </html>
